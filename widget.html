@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حياتي — ودجت</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#0b0f16; --c1:#131a26; --c2:#1a2331; --ln:#243044;
+    --tx:#e8eef7; --dim:#93a2b8; --acc:#4f8cff; --ok:#2ecc86; --gold:#ffd76a;
+  }
+  html,body{height:100%;overflow:hidden}
+  body{
+    background:var(--bg); color:var(--tx);
+    font-family:'Segoe UI',system-ui,-apple-system,'Noto Naskh Arabic','Traditional Arabic',Tahoma,sans-serif;
+    padding:12px; display:flex; flex-direction:column; gap:10px;
+    background-image:radial-gradient(1100px 380px at 80% -8%, #1c2a45 0%, transparent 62%);
+  }
+  .card{flex:none}
+  .dua{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .had{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .card{background:var(--c1);border:1px solid var(--ln);border-radius:18px;padding:14px}
+
+  /* ===== الصلاة ===== */
+  .pray{background:linear-gradient(135deg,#1f8f7a,#12b886 55%,#0e9f76);border:0;position:relative;overflow:hidden}
+  .pray::after{content:'';position:absolute;width:190px;height:190px;border-radius:50%;
+    background:rgba(255,255,255,.10);top:-95px;left:-45px}
+  .pl{font-size:11.5px;opacity:.9;font-weight:700;position:relative}
+  .prow{display:flex;align-items:flex-end;gap:12px;margin-top:5px;position:relative}
+  .pn{font-size:31px;font-weight:900;line-height:1.05}
+  .pt{font-size:16px;font-weight:800;opacity:.95;direction:ltr}
+  .pcd{margin-inline-start:auto;text-align:left}
+  .pcd .v{font-size:23px;font-weight:900;direction:ltr;line-height:1}
+  .pcd .k{font-size:10px;opacity:.85;margin-top:3px}
+  .plist{display:flex;gap:5px;margin-top:12px;position:relative}
+  .plist div{flex:1;background:rgba(255,255,255,.13);border-radius:10px;padding:7px 2px;text-align:center}
+  .plist div.on{background:#fff;color:#0b5c48}
+  .plist .n{font-size:9.5px;font-weight:800;opacity:.95}
+  .plist .t{font-size:11px;font-weight:800;direction:ltr;margin-top:2px}
+
+  /* ===== دعاء / حديث ===== */
+  .ttl{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--dim);margin-bottom:8px}
+  .ar{font-size:15.5px;line-height:2.05;font-weight:600;text-align:center;padding:2px 2px}
+  .dua .ar{color:#cfe3ff}
+  .had .ar{color:#ffe9bd}
+  .src{font-size:10.5px;color:var(--dim);text-align:left;margin-top:8px;font-weight:700}
+
+  /* ===== فوتر ===== */
+  .ft{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--dim);padding:0 3px}
+  .ft b{color:var(--tx)}
+  .sp{flex:1}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--ok);display:inline-block;
+    animation:bl 2.4s ease-in-out infinite}
+  @keyframes bl{0%,100%{opacity:1}50%{opacity:.28}}
+
+  /* ===== أحجام تلقائية: كل مقاس يعرض اللي يوسعه بس ===== */
+  /* متوسط (4x3) — نشيل الحديث */
+  @media (max-height:420px){
+    body{padding:10px;gap:8px}
+    .card{padding:12px;border-radius:15px}
+    .pn{font-size:26px} .pcd .v{font-size:20px}
+    .ar{font-size:14px;line-height:1.9}
+    .had{display:none}
+  }
+  /* صغير (4x2) — صلاة + دعاء مختصر، من غير قائمة المواقيت */
+  @media (max-height:265px){
+    body{padding:8px;gap:6px}
+    .card{padding:10px;border-radius:13px}
+    .pl{font-size:10px}
+    .pn{font-size:21px} .pt{font-size:13px} .pcd .v{font-size:17px}
+    .plist{display:none}
+    .ttl{font-size:10px;margin-bottom:5px}
+    .ar{font-size:12.5px;line-height:1.7}
+    .src{font-size:9.5px;margin-top:5px}
+    .ft{display:none}
+  }
+  /* صغير جدًا (2x2) — الصلاة بس */
+  @media (max-height:175px){
+    .dua,.had,.ft{display:none}
+    .pn{font-size:23px}
+  }
+  @media (min-height:640px){
+    .ar{font-size:17px;line-height:2.2}
+    .pn{font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<!-- الصلاة القادمة -->
+<div class="card pray">
+  <div class="pl">🕌 الصلاة القادمة</div>
+  <div class="prow">
+    <div>
+      <div class="pn" id="pName">—</div>
+      <div class="pt" id="pTime">—</div>
+    </div>
+    <div class="pcd">
+      <div class="v" id="pCd">—</div>
+      <div class="k">باقي</div>
+    </div>
+  </div>
+  <div class="plist" id="pList"></div>
+</div>
+
+<!-- دعاء اليوم -->
+<div class="card dua">
+  <div class="ttl">🤲 دعاء اليوم</div>
+  <div class="ar" id="duaT">—</div>
+  <div class="src" id="duaS"></div>
+</div>
+
+<!-- حديث اليوم -->
+<div class="card had">
+  <div class="ttl">📜 حديث اليوم</div>
+  <div class="ar" id="hadT">—</div>
+  <div class="src" id="hadS"></div>
+</div>
+
+<div class="ft">
+  <span class="dot"></span>
+  <span id="fCity">—</span>
+  <span class="sp"></span>
+  <span id="fDate">—</span>
+</div>
+
+<script src="salah.js"></script>
+<script src="azkar.js"></script>
+<script>
+/* ============================================================
+   ودجت "حياتي" — صفحة مستقلة تمامًا
+   بتقرأ المدينة من نفس تخزين التطبيق، وبتحسب المواقيت أوفلاين
+   ============================================================ */
+'use strict';
+var KEY = 'hayaty_v1';
+
+function cityObj() {
+  var name = 'دمنهور';
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY));
+    if (d && d.set && d.set.city) name = d.set.city;
+  } catch (e) {}
+  // ?city=القاهرة في الرابط بتتقدّم على المحفوظ (مفيد لو الودجت في تطبيق تاني)
+  try {
+    var q = new URLSearchParams(location.search).get('city');
+    if (q) name = q;
+  } catch (e) {}
+  for (var i = 0; i < CITIES.length; i++) if (CITIES[i].n === name) return CITIES[i];
+  return CITIES[0];
+}
+
+var AR_D = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var AR_M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function hm2m(s) { var a = String(s).split(':'); return (+a[0]) * 60 + (+a[1]); }
+function tLabel(t) {
+  var a = String(t).split(':'), h = +a[0], m = a[1];
+  var ap = h < 12 ? 'ص' : 'م', hh = h % 12; if (hh === 0) hh = 12;
+  return hh + ':' + m + ' ' + ap;
+}
+function nowM() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+
+function draw() {
+  var c = cityObj();
+  var T = SALAH.times(new Date(), c.lat, c.lng);
+  var n = nowM();
+
+  // الصلاة القادمة (لو عدّى العشاء نروح لفجر بكرة)
+  var nx = null;
+  for (var i = 0; i < PRAYERS.length; i++) {
+    var p = PRAYERS[i];
+    if (hm2m(T[p.k]) > n) { nx = { p: p, t: T[p.k], mins: hm2m(T[p.k]) - n }; break; }
+  }
+  if (!nx) {
+    var tm = new Date(); tm.setDate(tm.getDate() + 1);
+    var T2 = SALAH.times(tm, c.lat, c.lng);
+    nx = { p: PRAYERS[0], t: T2.fajr, mins: (1440 - n) + hm2m(T2.fajr) };
+  }
+
+  document.getElementById('pName').textContent = nx.p.e + ' ' + nx.p.n;
+  document.getElementById('pTime').textContent = tLabel(nx.t);
+  var h = Math.floor(nx.mins / 60), m = nx.mins % 60;
+  document.getElementById('pCd').textContent = h > 0 ? h + ':' + String(m).padStart(2, '0') : m + ' د';
+
+  document.getElementById('pList').innerHTML = PRAYERS.map(function (p) {
+    return '<div class="' + (p.k === nx.p.k ? 'on' : '') + '">' +
+      '<div class="n">' + p.n + '</div><div class="t">' + tLabel(T[p.k]) + '</div></div>';
+  }).join('');
+
+  // دعاء وحديث اليوم — نفس اللي في التطبيق بالظبط
+  var du = duaOfDay(), ha = hadithOfDay();
+  document.getElementById('duaT').textContent = du.t;
+  document.getElementById('duaS').textContent = '— ' + du.s;
+  document.getElementById('hadT').textContent = ha.t;
+  document.getElementById('hadS').textContent = '— ' + ha.s;
+
+  var d = new Date();
+  document.getElementById('fCity').innerHTML = '📍 <b>' + c.n + '</b>';
+  document.getElementById('fDate').textContent = AR_D[d.getDay()] + ' ' + d.getDate() + ' ' + AR_M[d.getMonth()];
+  if (window.__fit) fitAll();
+}
+
+/* بيقصّر النص عند حدود الكلمات لحد ما يظبط جوه الودجت — من غير قص نص السطر */
+function fitAll() {
+  var pairs = [['duaT', duaOfDay().t], ['hadT', hadithOfDay().t]];
+  // نرجّع النص كامل الأول
+  pairs.forEach(function (pr) { var el = document.getElementById(pr[0]); if (el) el.textContent = pr[1]; });
+  var guard = 0;
+  // نقصّر من أطول نص ظاهر لحد ما الصفحة تدخل
+  while (document.documentElement.scrollHeight > document.documentElement.clientHeight && guard++ < 120) {
+    var target = null, best = 0;
+    pairs.forEach(function (pr) {
+      var el = document.getElementById(pr[0]);
+      if (!el || !el.offsetParent) return;                 // مخفي؟ سيبه
+      var L = el.textContent.length;
+      if (L > best) { best = L; target = el; }
+    });
+    if (!target || best < 24) break;
+    var t = target.textContent.replace(/…$/, '').trim();
+    var cut = t.lastIndexOf(' ', Math.floor(t.length * 0.88));
+    target.textContent = (cut > 20 ? t.slice(0, cut) : t.slice(0, Math.floor(t.length * 0.88))).trim() + '…';
+  }
+}
+
+draw();
+fitAll();
+window.__fit = 1;
+setInterval(draw, 30000);              // العدّاد يفضل مظبوط
+document.addEventListener('visibilitychange', function () { if (!document.hidden) draw(); });
+window.addEventListener('resize', function () { draw(); });
+// ضغطة على الودجت تفتح التطبيق
+document.body.addEventListener('click', function () { location.href = 'index.html'; });
+</script>
+</body>
+</html>

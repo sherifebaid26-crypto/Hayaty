@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>حياتي — مدير يومك الكامل</title>
+<meta name="theme-color" content="#0e1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حياتي">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header>
+  <div class="hd-l">
+    <div class="hd-t" id="hdT">حياتي</div>
+    <div class="hd-s" id="hdS">—</div>
+  </div>
+  <button class="icobtn" id="bSearch" title="بحث">🔍</button>
+  <button class="icobtn" id="bTheme" title="الوضع">🌙</button>
+  <button class="icobtn" id="bSet" title="الإعدادات">⚙️</button>
+</header>
+
+<main>
+
+<!-- ============ الرئيسية ============ -->
+<section class="page on" id="p-home">
+  <div id="homeBk"></div>
+  <div class="hero">
+    <div class="lab">الرصيد المتاح هذا الشهر</div>
+    <div class="big" id="hBal">0</div>
+    <div class="sub" id="hSub">—</div>
+    <div class="hr"></div>
+    <div class="flex">
+      <div><div class="k">⬇️ دخل الشهر</div><div class="v" id="hIn">0</div></div>
+      <div><div class="k">⬆️ مصروف الشهر</div><div class="v" id="hOut">0</div></div>
+    </div>
+  </div>
+
+  <div class="sec">📊 نظرة سريعة</div>
+  <div class="grid3">
+    <div class="stat"><div class="ic">✅</div><div class="n" id="sTask">0</div><div class="l">مهام اليوم</div></div>
+    <div class="stat"><div class="ic">🔥</div><div class="n" id="sHab">0</div><div class="l">عادات اليوم</div></div>
+    <div class="stat"><div class="ic">⏰</div><div class="n" id="sRem">0</div><div class="l">منبهات فعّالة</div></div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <div class="row"><b style="font-size:13.5px">إنجاز اليوم</b><span class="sp"></span><b id="pcT" style="color:var(--acc)">0%</b></div>
+    <div class="bar"><i id="pbT" style="width:0;background:linear-gradient(90deg,var(--acc),var(--pur))"></i></div>
+    <div class="muted" style="margin-top:9px" id="pcMsg">ابدأ يومك 💪</div>
+  </div>
+
+  <div class="sec">⏰ القادم اليوم</div>
+  <div id="upNext"></div>
+
+  <div class="sec">📌 أهم مهام اليوم</div>
+  <div id="topTasks"></div>
+
+  <div id="homeReview"></div>
+  <div id="homeDaily"></div>
+
+  <div class="sec">🕌 الصلاة القادمة</div>
+  <div id="homeSalah"></div>
+
+  <div class="sec">💸 آخر الحركات المالية</div>
+  <div id="recTx"></div>
+</section>
+
+<!-- ============ المهام ============ -->
+<section class="page" id="p-task">
+  <div class="tabs" id="tkTabs">
+    <button class="tab on" data-f="today">اليوم</button>
+    <button class="tab" data-f="tom">بكرة</button>
+    <button class="tab" data-f="week">الأسبوع</button>
+    <button class="tab" data-f="late">متأخرة</button>
+    <button class="tab" data-f="done">منتهية</button>
+    <button class="tab" data-f="all">الكل</button>
+  </div>
+  <div class="grid3" style="margin:12px 0">
+    <div class="stat"><div class="n" id="tkA" style="color:var(--acc)">0</div><div class="l">مفتوحة</div></div>
+    <div class="stat"><div class="n" id="tkD" style="color:var(--ok)">0</div><div class="l">مكتملة</div></div>
+    <div class="stat"><div class="n" id="tkL" style="color:var(--bad)">0</div><div class="l">متأخرة</div></div>
+  </div>
+  <div id="tkList"></div>
+</section>
+
+<!-- ============ الفلوس ============ -->
+<section class="page" id="p-money">
+  <div class="tabs" id="mnTabs">
+    <button class="tab on" data-m="over">📊 نظرة عامة</button>
+    <button class="tab" data-m="debts">🤝 ديون وسلف</button>
+    <button class="tab" data-m="goals">🎯 ادخار</button>
+    <button class="tab" data-m="fixed">🔁 ثابتة</button>
+    <button class="tab" data-m="rep">📈 تقرير شهري</button>
+    <button class="tab" data-m="wal">👛 محافظ</button>
+  </div>
+  <div class="sub" id="m-over">
+  <div class="grid2">
+    <div class="stat"><div class="ic">⬇️</div><div class="n" id="mIn" style="color:var(--ok)">0</div><div class="l">إجمالي الدخل</div></div>
+    <div class="stat"><div class="ic">⬆️</div><div class="n" id="mOut" style="color:var(--bad)">0</div><div class="l">إجمالي المصروف</div></div>
+  </div>
+  <div class="card" style="margin-top:11px">
+    <div class="row">
+      <div><div class="muted">صافي الرصيد</div><div id="mNet" style="font-size:25px;font-weight:900;direction:ltr;margin-top:3px">0</div></div>
+      <span class="sp"></span>
+      <div style="text-align:left"><div class="muted">معدل الصرف/يوم</div><div id="mAvg" style="font-size:15px;font-weight:800;direction:ltr;margin-top:5px">0</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:11px">
+    <div class="row"><b style="font-size:13.5px">🎯 ميزانية الشهر</b><span class="sp"></span><button class="tag t-n" id="bBudget" style="padding:5px 11px">تعديل</button></div>
+    <div class="bar" style="height:10px"><i id="budBar" style="width:0"></i></div>
+    <div class="row" style="margin-top:8px;font-size:12px"><span class="muted" id="budTxt">لم تحدد ميزانية</span><span class="sp"></span><span class="muted" id="budLeft"></span></div>
+  </div>
+
+  <div class="sec">📈 آخر 7 أيام (مصروف)</div>
+  <div class="card"><div class="chart" id="chart7"></div></div>
+
+  <div class="sec">🍰 المصروف حسب الفئة</div>
+  <div class="card" id="catBox"></div>
+
+  <div class="sec">🧾 كل الحركات</div>
+  <div class="tabs" id="mTabs">
+    <button class="tab on" data-f="all">الكل</button>
+    <button class="tab" data-f="out">مصروف</button>
+    <button class="tab" data-f="in">دخل</button>
+    <button class="tab" data-f="mon">هذا الشهر</button>
+  </div>
+  <div id="txList" style="margin-top:11px"></div>
+  </div>
+
+  <div class="sub" id="m-debts" style="display:none">
+    <div class="grid2" style="margin-top:4px">
+      <div class="stat"><div class="ic">📥</div><div class="n" id="dbIn" style="color:var(--ok)">0</div><div class="l">ليّا عند الناس</div></div>
+      <div class="stat"><div class="ic">📤</div><div class="n" id="dbOut" style="color:var(--bad)">0</div><div class="l">عليّا للناس</div></div>
+    </div>
+    <div class="sec">📤 عليّا (مديون)</div>
+    <div id="dbOutList"></div>
+    <div class="sec">📥 ليّا (مدايِن)</div>
+    <div id="dbInList"></div>
+  </div>
+
+  <div class="sub" id="m-goals" style="display:none">
+    <div class="sec">🎯 أهداف الادخار</div>
+    <div id="goalList"></div>
+  </div>
+
+  <div class="sub" id="m-fixed" style="display:none">
+    <div class="card" style="margin-top:4px">
+      <div class="row"><b style="font-size:13.5px">🔁 المصروفات الثابتة</b><span class="sp"></span>
+        <b id="fxTot" style="color:var(--bad)">0</b></div>
+      <div class="muted" style="margin-top:7px">بتتسجّل تلقائيًا في يومها كل شهر.</div>
+    </div>
+    <div class="sec">📋 القائمة</div>
+    <div id="fixedList"></div>
+  </div>
+
+  <div class="sub" id="m-rep" style="display:none">
+    <div class="row" style="gap:8px;margin-bottom:12px">
+      <button class="icobtn" id="repPrev">❯</button>
+      <b id="repTitle" style="flex:1;text-align:center;font-size:15px">—</b>
+      <button class="icobtn" id="repNext">❮</button>
+    </div>
+    <div id="repBox"></div>
+  </div>
+
+  <div class="sub" id="m-wal" style="display:none">
+    <div class="sec">👛 محافظي</div>
+    <div id="walBox"></div>
+    <button class="btn g" data-act="walAdd" style="margin-top:10px">➕ ضيف محفظة</button>
+    <div class="muted" style="font-size:11px;margin-top:10px;text-align:center">الحركات القديمة اللي من غير محفظة بتتحسب على أول محفظة</div>
+  </div>
+</section>
+
+<!-- ============ المنبهات ============ -->
+<section class="page" id="p-rem">
+  <div class="card" id="notifCard" style="margin-bottom:12px;display:none">
+    <div class="row">
+      <div style="font-size:22px">🔔</div>
+      <div style="flex:1">
+        <b style="font-size:13.5px">فعّل إشعارات المنبهات</b>
+        <div class="muted" style="margin-top:3px">عشان يوصلك تنبيه في وقته</div>
+      </div>
+      <button class="tag" id="bNotif" style="background:var(--acc);color:#fff;padding:8px 14px">تفعيل</button>
+    </div>
+  </div>
+  <div class="sec">⏰ منبهات ومواعيد</div>
+  <div id="remList"></div>
+  <div class="sec">🔥 العادات اليومية</div>
+  <div id="habList"></div>
+</section>
+
+<!-- ============ الصلاة ============ -->
+<section class="page" id="p-salah">
+  <div class="tabs" id="slTabs">
+    <button class="tab on" data-s="pray">🕌 الصلاة</button>
+    <button class="tab" data-s="azkar">📿 أذكار</button>
+    <button class="tab" data-s="quran">📖 قرآن</button>
+    <button class="tab" data-s="sunan">🌙 سنن</button>
+    <button class="tab" data-s="qada">🔄 قضاء</button>
+  </div>
+
+  <div class="sub" id="s-pray">
+  <div class="nextp" id="nextP"></div>
+
+  <div class="sec">🕌 صلوات اليوم</div>
+  <div id="prList"></div>
+
+  <div class="card" style="margin-top:4px">
+    <div class="row"><b style="font-size:13.5px">إنجاز الصلوات</b><span class="sp"></span><b id="prPc" style="color:var(--ok)">0/5</b></div>
+    <div class="bar"><i id="prBar" style="width:0;background:linear-gradient(90deg,#2ecc86,#22c8d8)"></i></div>
+    <div class="row" style="margin-top:10px;gap:14px">
+      <div><div class="muted" style="font-size:11px">🔥 أيام كاملة متتالية</div><div id="prStreak" style="font-size:17px;font-weight:850;margin-top:2px">0</div></div>
+      <div><div class="muted" style="font-size:11px">📅 آخر 30 يوم</div><div id="pr30" style="font-size:17px;font-weight:850;margin-top:2px">0%</div></div>
+      <div><div class="muted" style="font-size:11px">🕌 في جماعة</div><div id="prJam" style="font-size:17px;font-weight:850;margin-top:2px">0</div></div>
+    </div>
+  </div>
+
+  <div class="sec">📆 آخر 7 أيام</div>
+  <div class="card" id="prWeek"></div>
+  </div>
+
+  <div class="sub" id="s-azkar" style="display:none">
+    <div id="dayCards"></div>
+    <div class="sec">📿 حزم الأذكار</div>
+    <div id="packList"></div>
+    <div class="sec">🤲 أدعية المناسبات</div>
+    <div id="miscList"></div>
+    <div class="sec">📿 العدّاد</div>
+    <div id="counterBox"></div>
+  </div>
+
+  <div class="sub" id="s-quran" style="display:none">
+    <div id="quranBox"></div>
+  </div>
+
+  <div class="sub" id="s-sunan" style="display:none">
+    <div class="card" style="margin-bottom:12px">
+      <div class="row"><b style="font-size:13.5px">🌙 نوافل النهاردة</b><span class="sp"></span><b id="snPc" style="color:var(--ok)">0/8</b></div>
+      <div class="bar"><i id="snBar" style="width:0;background:linear-gradient(90deg,#2ecc86,#22c8d8)"></i></div>
+      <div class="muted" style="margin-top:9px" id="snMsg">—</div>
+    </div>
+    <div class="sec">🕋 الرواتب والنوافل</div>
+    <div id="sunanList"></div>
+    <div class="sec">📆 آخر 7 أيام</div>
+    <div class="card" id="snWeek"></div>
+  </div>
+
+  <div class="sub" id="s-qada" style="display:none">
+    <div class="hero" id="qdHero"></div>
+    <div class="sec">🔄 الصلوات الفائتة</div>
+    <div id="qdBox"></div>
+    <div class="sec">📅 آخر 14 يوم</div>
+    <div class="chart" id="qdChart"></div>
+    <div class="muted" style="font-size:11.5px;margin-top:14px;line-height:1.9;text-align:center">
+      اكتب عدد الصلوات اللي فاتتك، وكل ما تقضي صلاة اضغط ✓ والعدد بينقص.<br>ابدأ بالأقدم واقضي براحتك — «مَن نَامَ عَن صَلاةٍ أَو نَسِيَهَا فَليُصَلِّهَا إِذَا ذَكَرَهَا».
+    </div>
+  </div>
+</section>
+
+<!-- ============ قارئ الأذكار ============ -->
+<section class="page" id="p-reader">
+  <div class="rd-top">
+    <div class="row" style="margin-bottom:9px">
+      <button class="icobtn" id="rdBack">→</button>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15.5px;font-weight:800" id="rdTitle">—</div>
+        <div class="muted" style="font-size:11.5px" id="rdSub">—</div>
+      </div>
+      <button class="icobtn" id="rdReset" title="إعادة">🔄</button>
+    </div>
+    <div class="rd-bar"><i id="rdBar" style="width:0;background:linear-gradient(90deg,var(--ok),#22c8d8)"></i></div>
+  </div>
+  <div id="rdList" style="margin-top:14px"></div>
+</section>
+
+<!-- ============ صحتي ============ -->
+<section class="page" id="p-health">
+  <div class="tabs" id="hlTabs">
+    <button class="tab on" data-h="today">📊 اليوم</button>
+    <button class="tab" data-h="pomo">⏱️ تركيز</button>
+    <button class="tab" data-h="meds">💊 أدوية</button>
+  </div>
+
+  <div class="sub" id="h-today">
+    <div class="card" style="margin-top:4px">
+      <div class="row"><b style="font-size:14px">💧 المياه</b><span class="sp"></span>
+        <b id="wTxt" style="color:#22c8d8">0 / 8 كوب</b></div>
+      <div class="wtr" id="wGrid"></div>
+    </div>
+
+    <div class="grid2" style="margin-top:11px">
+      <div class="card"><div class="muted">😴 ساعات النوم</div>
+        <input type="number" step="0.5" min="0" max="24" id="slInp" placeholder="0"
+          style="margin-top:8px;font-size:20px;font-weight:800;text-align:center;direction:ltr"></div>
+      <div class="card"><div class="muted">⚖️ الوزن (كجم)</div>
+        <input type="number" step="0.1" min="0" id="wtInp" placeholder="0"
+          style="margin-top:8px;font-size:20px;font-weight:800;text-align:center;direction:ltr"></div>
+    </div>
+
+    <div class="card" style="margin-top:11px">
+      <div class="muted">🙂 مزاجك النهاردة</div>
+      <div class="mood" id="mdRow"></div>
+    </div>
+
+    <div class="sec">📈 آخر 7 أيام</div>
+    <div class="card"><div class="muted" style="margin-bottom:4px">💧 المياه</div><div class="chart" id="wChart"></div></div>
+    <div class="card" style="margin-top:10px"><div class="muted" style="margin-bottom:4px">😴 النوم (ساعات)</div><div class="chart" id="sChart"></div></div>
+    <div class="card" style="margin-top:10px" id="wtBox"></div>
+  </div>
+
+  <div class="sub" id="h-pomo" style="display:none">
+    <div class="pomo" id="pomoBox"></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="stat"><div class="n" id="pmToday" style="color:var(--acc)">0</div><div class="l">جلسات النهاردة</div></div>
+      <div class="stat"><div class="n" id="pmMin" style="color:var(--ok)">0</div><div class="l">دقيقة تركيز</div></div>
+      <div class="stat"><div class="n" id="pmAll" style="color:var(--pur)">0</div><div class="l">إجمالي الجلسات</div></div>
+    </div>
+    <div class="sec">⚙️ الإعدادات</div>
+    <div class="card">
+      <div class="row" style="padding:8px 0"><span class="muted">مدة الجلسة</span><span class="sp"></span>
+        <button class="tag t-n" data-act="pmSet" data-f="work" style="padding:6px 12px"><b id="pmW">25</b> دقيقة</button></div>
+      <div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><span class="muted">الراحة القصيرة</span><span class="sp"></span>
+        <button class="tag t-n" data-act="pmSet" data-f="brk" style="padding:6px 12px"><b id="pmB">5</b> دقايق</button></div>
+    </div>
+  </div>
+
+  <div class="sub" id="h-meds" style="display:none">
+    <div class="sec">💊 أدويتي</div>
+    <div id="medList"></div>
+  </div>
+</section>
+
+<!-- ============ المزيد ============ -->
+<section class="page" id="p-more">
+  <div class="sec">📂 الأقسام</div>
+  <div id="moreList"></div>
+</section>
+
+<!-- ============ ملاحظات ============ -->
+<section class="page" id="p-note">
+  <input id="nSearch" placeholder="🔍 ابحث في الملاحظات..." style="margin-bottom:12px">
+  <div id="noteList"></div>
+</section>
+
+</main>
+
+<!-- ============ تعلّمي ============ -->
+<section class="page" id="p-learn">
+  <div class="tabs" id="lnTabs">
+    <button class="tab on" data-l="over">📊 نظرة عامة</button>
+    <button class="tab" data-l="courses">🎓 كورسات</button>
+    <button class="tab" data-l="books">📚 كتب</button>
+    <button class="tab" data-l="log">⏳ ساعات</button>
+  </div>
+
+  <div class="sub" id="l-over">
+    <div class="lhero" id="lnHero"></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="stat"><div class="ic">🎓</div><div class="n" id="lnC" style="color:var(--acc)">0</div><div class="l">كورسات شغالة</div></div>
+      <div class="stat"><div class="ic">📚</div><div class="n" id="lnB" style="color:#ff8b3d">0</div><div class="l">كتب بتقراها</div></div>
+      <div class="stat"><div class="ic">🔥</div><div class="n" id="lnS" style="color:var(--ok)">0</div><div class="l">أيام متتالية</div></div>
+    </div>
+    <div class="sec">📈 ساعات آخر 7 أيام</div>
+    <div class="card"><div class="chart" id="lnChart"></div></div>
+    <div class="sec">🎯 جاري الشغل عليه</div>
+    <div id="lnActive"></div>
+  </div>
+
+  <div class="sub" id="l-courses" style="display:none">
+    <div class="tabs" id="csF" style="margin-bottom:10px">
+      <button class="tab on" data-c="act">شغالة</button>
+      <button class="tab" data-c="done">خلصت</button>
+      <button class="tab" data-c="all">الكل</button>
+    </div>
+    <div id="csList"></div>
+  </div>
+
+  <div class="sub" id="l-books" style="display:none">
+    <div class="tabs" id="bkF" style="margin-bottom:10px">
+      <button class="tab on" data-b="act">بقراها</button>
+      <button class="tab" data-b="done">خلصتها</button>
+      <button class="tab" data-b="want">نفسي أقراها</button>
+    </div>
+    <div id="bkList"></div>
+  </div>
+
+  <div class="sub" id="l-log" style="display:none">
+    <div class="card" style="margin-top:4px">
+      <div class="row"><b style="font-size:13.5px">⏳ ساعات النهاردة</b><span class="sp"></span>
+        <b id="lgToday" style="color:var(--acc);direction:ltr">0</b></div>
+      <div class="bar"><i id="lgBar" style="width:0;background:linear-gradient(90deg,var(--acc),var(--pur))"></i></div>
+      <div class="row" style="margin-top:9px"><span class="muted" id="lgMsg">—</span><span class="sp"></span>
+        <button class="tag t-n" data-act="lgGoal" style="padding:5px 11px">الهدف</button></div>
+    </div>
+    <div class="sec">➕ سجّل جلسة مذاكرة</div>
+    <div class="card">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="chip" data-act="lgAdd" data-m="15">+15 د</button>
+        <button class="chip" data-act="lgAdd" data-m="30">+30 د</button>
+        <button class="chip" data-act="lgAdd" data-m="60">+ساعة</button>
+        <button class="chip" data-act="lgAdd" data-m="90">+1.5 س</button>
+        <button class="chip" data-act="lgAdd" data-m="0">✏️ مخصص</button>
+      </div>
+      <div class="muted" style="margin-top:10px">💡 جلسات البومودورو بتتسجّل هنا تلقائيًا.</div>
+    </div>
+    <div class="sec">📋 سجل الجلسات</div>
+    <div id="lgList"></div>
+  </div>
+</section>
+
+<!-- ============ الجيم ============ -->
+<section class="page" id="p-gym">
+  <div class="tabs" id="gyTabs">
+    <button class="tab on" data-g="today">🏋️ التمرين</button>
+    <button class="tab" data-g="hist">📋 السجل</button>
+    <button class="tab" data-g="pr">🏆 أرقامي</button>
+    <button class="tab" data-g="body">📏 قياساتي</button>
+  </div>
+
+  <div class="sub" id="g-today">
+    <div id="gyLive"></div>
+    <div class="ghero" id="gyHero"></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="stat"><div class="ic">📅</div><div class="n" id="gyW" style="color:var(--acc)">0</div><div class="l">تمارين الأسبوع</div></div>
+      <div class="stat"><div class="ic">🔥</div><div class="n" id="gyS" style="color:var(--ok)">0</div><div class="l">أيام متتالية</div></div>
+      <div class="stat"><div class="ic">🏆</div><div class="n" id="gyP" style="color:#ffb020">0</div><div class="l">أرقام قياسية</div></div>
+    </div>
+    <div class="sec">📈 حجم التدريب (آخر 7 أيام)</div>
+    <div class="card"><div class="chart" id="gyChart"></div>
+      <div class="muted" style="margin-top:8px;font-size:11px">الحجم = الوزن × التكرار × الستات (بالكيلو)</div></div>
+    <div class="sec">🚀 ابدأ تمرين</div>
+    <div id="gyProg"></div>
+  </div>
+
+  <div class="sub" id="g-hist" style="display:none">
+    <div class="sec">📋 آخر التمارين</div>
+    <div id="gyHist"></div>
+  </div>
+
+  <div class="sub" id="g-pr" style="display:none">
+    <div class="sec">🏆 أرقامك القياسية</div>
+    <div id="gyPR"></div>
+  </div>
+
+  <div class="sub" id="g-body" style="display:none">
+    <div class="sec">📏 قياسات الجسم</div>
+    <div id="gyBody"></div>
+    <div class="sec">📈 التطور</div>
+    <div class="card" id="gyBodyHist"></div>
+  </div>
+</section>
+
+<!-- ============ تفاصيل تمرين ============ -->
+<section class="page" id="p-exdet">
+  <div class="row" style="margin-bottom:12px">
+    <button class="icobtn" id="exBack">→</button>
+    <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800" id="exTitle">—</div>
+      <div class="muted" style="font-size:11.5px" id="exSub">—</div></div>
+  </div>
+  <div id="exBox"></div>
+</section>
+
+<!-- ============ المراجعة الأسبوعية ============ -->
+<!-- بحث شامل -->
+<section class="page" id="p-search">
+  <div class="srch"><span>🔍</span><input id="sqIn" placeholder="ابحث في كل حاجة..." autocomplete="off"><button id="sqClr">✕</button></div>
+  <div class="tabs" id="sqTabs">
+    <button class="tab on" data-q="all">الكل</button>
+    <button class="tab" data-q="task">✅ مهام</button>
+    <button class="tab" data-q="tx">💰 حركات</button>
+    <button class="tab" data-q="note">📝 ملاحظات</button>
+    <button class="tab" data-q="more">📦 غيرها</button>
+  </div>
+  <div id="sqBox"></div>
+</section>
+
+<!-- تقويم شهري -->
+<section class="page" id="p-cal">
+  <div class="row" style="gap:8px;margin-bottom:12px">
+    <button class="icobtn" id="calPrev">❯</button>
+    <b id="calTitle" style="flex:1;text-align:center;font-size:15px">—</b>
+    <button class="icobtn" id="calNext">❮</button>
+  </div>
+  <div class="calw">
+    <div class="calh" id="calHead"></div>
+    <div class="calg" id="calGrid"></div>
+  </div>
+  <div class="callg" id="calLegend"></div>
+  <div id="calDay"></div>
+</section>
+
+<section class="page" id="p-review">
+  <div id="rvBox"></div>
+</section>
+
+<button class="fab" id="fab">+</button>
+
+<nav>
+  <button class="on" data-p="home"><span class="i">🏠</span><span class="n">الرئيسية</span></button>
+  <button data-p="task"><span class="i">✅</span><span class="n">مهامي</span></button>
+  <button data-p="money"><span class="i">💰</span><span class="n">فلوسي</span></button>
+  <button data-p="salah"><span class="i">🕌</span><span class="n">صلاتي</span></button>
+  <button data-p="health"><span class="i">💪</span><span class="n">صحتي</span></button>
+  <button data-p="more"><span class="i">⋯</span><span class="n">المزيد</span></button>
+</nav>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet"><div class="hnd"></div><div id="shBody"></div></div>
+<div class="rest" id="restBar">
+  <div style="font-size:19px">⏱️</div>
+  <div style="flex:1"><div style="font-size:11.5px;opacity:.75;font-weight:700">راحة بين الستات</div>
+    <div class="tm" id="restTm">01:30</div></div>
+  <button id="restAdd">+30 ث</button>
+  <button id="restSkip">تخطي</button>
+</div>
+<div id="toast"></div>
+
+<script src="salah.js"></script>
+<script src="azkar.js"></script>
+<script src="gym.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
